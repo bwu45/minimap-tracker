@@ -1,0 +1,33 @@
+name: Feature
+description: New functionality or a pipeline stage
+title: "feat: "
+labels: []
+body:
+  - type: input
+    id: branch
+    attributes:
+      label: Branch
+      description: "`feat/<issue-number>-<short-description>`. Fill in the number after the issue is created."
+      placeholder: feat/00-short-description
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What this delivers, and why it matters for the pipeline.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: Concrete, checkable acceptance criteria.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: hints
+    attributes:
+      label: Hints and risks
+      description: Known pitfalls, references, open questions.
