@@ -13,6 +13,7 @@
 [Overview](#overview) •
 [Architecture](#architecture) •
 [Getting started](#getting-started) •
+[Workflow](#development-workflow) •
 [Evaluation](#evaluation) •
 [Roadmap](#roadmap) •
 [Limitations](#limitations)
@@ -135,6 +136,65 @@ _Planned. The end-to-end workflow will run in this order:_
 6. **Evaluate** on the hand-labeled real test set.
 7. **Track and visualize** a full game's early jungle phase.
 
+## Development workflow
+
+`main` is protected and always works. Every change gets there through a pull request from a short-lived feature branch, and **every pull request maps to one issue**.
+
+### Branches
+
+```
+<type>/<issue-number>-<short-description>
+```
+
+| Type | Use for | Example |
+|---|---|---|
+| `feat` | New functionality | `feat/4-minimap-cropper` |
+| `fix` | Bug fixes | `fix/21-label-normalization` |
+| `exp` | Model or generator experiments | `exp/12-occlusion-augmentation` |
+| `test` | Tests only | `test/7-generator-label-bounds` |
+| `docs` | Documentation only | `docs/16-results-writeup` |
+| `chore` | Tooling, CI, dependencies | `chore/17-ci-pipeline` |
+
+Every issue lists its branch name.
+
+### Commits
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>(<scope>): <imperative summary, 72 chars max>
+```
+
+Examples: `feat(crop): scale minimap rect to frame resolution`, `fix(synth): clamp boxes to image bounds`, `test(synth): check labels are normalized`. Keep each commit to one logical change.
+
+### Pull requests
+
+1. Branch from an up-to-date `main`.
+2. Push early and open a **draft** PR so CI runs on every push.
+3. Put `Closes #<issue>` in the PR description so merging closes the issue and moves the card on the board.
+4. Mark it ready when it meets the Definition of Done, then request review.
+5. **Squash merge**, so `main` gets one commit per PR, and delete the branch.
+
+For `exp/*` PRs, also say what you changed, what you expected, and the real-test-set mAP before and after, even when the result is negative.
+
+### Definition of Done
+
+- [ ] Meets every checkbox in the issue
+- [ ] CI passes (lint and tests)
+- [ ] New logic has unit tests, apart from thin CLI wrappers
+- [ ] Nothing large or regenerable is committed (VODs, frames, datasets, weights)
+- [ ] README updated if usage or results changed
+
+### Code quality
+
+| Tool | Purpose |
+|---|---|
+| [ruff](https://docs.astral.sh/ruff/) | Linting and formatting |
+| [pytest](https://docs.pytest.org/) | Unit tests |
+| GitHub Actions | Runs lint and tests on every push and pull request |
+
+_Planned. These are set up in [#17](../../issues/17)._
+
 ## Data
 
 | Dataset | Source | Purpose | Committed |
@@ -164,7 +224,7 @@ _Pathing overlays, heatmaps and an animated playback will appear here once track
 
 | Milestone | Scope | Issues | Target |
 |---|---|---|---|
-| [Week 1: Data](../../milestone/1) | Environment, VOD acquisition, minimap extraction, icons, synthetic generator v1, label checking | [#1](../../issues/1)–[#8](../../issues/8) | Dec 20, 2026 |
+| [Week 1: Data](../../milestone/1) | Environment, VOD acquisition, minimap extraction, icons, synthetic generator v1, label checking | [#1](../../issues/1)–[#8](../../issues/8), [#17](../../issues/17) | Dec 20, 2026 |
 | [Week 2: Model](../../milestone/2) | Baseline training, real test set, sim-to-real analysis, generator v2 | [#9](../../issues/9)–[#12](../../issues/12) | Dec 27, 2026 |
 | [Week 3: Tracking and output](../../milestone/3) | Inference, tracking, visualization, write-up | [#13](../../issues/13)–[#16](../../issues/16) | Jan 3, 2027 |
 
