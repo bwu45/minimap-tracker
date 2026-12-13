@@ -1,0 +1,7 @@
+.venv/
+runs/
+data/
+datasets/
+*.mp4
+*.pt
+*.jpg
