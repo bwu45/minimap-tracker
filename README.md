@@ -41,7 +41,7 @@ hand-labeled real frames ──────────────────�
 | 2 | [Week 2: Model](../../milestone/2) | Train a baseline, hand-label a real test set, measure the sim-to-real gap and shrink it |
 | 3 | [Week 3: Tracking and output](../../milestone/3) | Track junglers across frames, then draw pathing lines and heatmaps and write up the results |
 
-Each issue lists its goal, what "done" means, and hints. Work through them in order.
+Each issue lists its goal, what "done" means, and hints. Work through them in order, starting with [#1](../../issues/1). Week 1 is [#1](../../issues/1)–[#8](../../issues/8), Week 2 is [#9](../../issues/9)–[#12](../../issues/12) and Week 3 is [#13](../../issues/13)–[#16](../../issues/16).
 
 ## Setup (Windows)
 
