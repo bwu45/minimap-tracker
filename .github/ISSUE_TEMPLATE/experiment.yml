@@ -1,0 +1,39 @@
+name: Experiment
+description: A controlled change to the generator, training or tracking, measured on the real test set
+title: "exp: "
+labels: ["model"]
+body:
+  - type: input
+    id: branch
+    attributes:
+      label: Branch
+      placeholder: exp/00-short-description
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: "\"Adding X should improve Y because Z.\" Point to the failure case that motivated it."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The one change
+      description: Change one thing per experiment. If you change two, you can't tell which one mattered.
+    validations:
+      required: true
+  - type: textarea
+    id: measure
+    attributes:
+      label: How it will be measured
+      value: |
+        - Baseline run:
+        - Metric: real test set mAP50 / mAP50-95
+        - Seed(s):
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Fill in when done, even if it's negative.
