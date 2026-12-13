@@ -113,16 +113,39 @@ minimap-tracker/
 
 ### Installation
 
-_Planned. Exact commands will be added with `requirements.txt`._
+Windows (PowerShell). On Linux or macOS, activate with `source .venv/bin/activate` and use `python3.12` instead of `py -3.12`.
 
-1. Clone the repository and create a virtual environment.
-2. Install PyTorch with CUDA support using the official [selector](https://pytorch.org/get-started/locally/). Do this **before** the other dependencies, so pip doesn't install the CPU-only build.
-3. Install the remaining dependencies from `requirements.txt`.
-4. Check GPU access:
+```powershell
+git clone https://github.com/bwu45/minimap-tracker.git
+cd minimap-tracker
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 
-   ```bash
-   python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
-   ```
+# 1. PyTorch with CUDA first. Check the index URL against https://pytorch.org/get-started/locally/
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+
+# 2. Everything else
+pip install -r requirements.txt
+```
+
+> [!IMPORTANT]
+> Install PyTorch **before** `requirements.txt`. If you don't, Ultralytics pulls in the CPU-only build of torch and training silently runs on the CPU.
+
+### Verify
+
+```powershell
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+yolo checks
+```
+
+Expected output: a `+cu` torch version, `True`, and your GPU name. For an end-to-end check on the GPU, run a 3-epoch smoke test:
+
+```powershell
+yolo train model=yolo26n.pt data=coco8.yaml epochs=3 imgsz=640 device=0
+```
+
+Reference environment: Windows 11, Python 3.12.10, PyTorch 2.15.0+cu132, Ultralytics 8.4.236, RTX 4070 Super (12 GB).
 
 ### Usage
 
